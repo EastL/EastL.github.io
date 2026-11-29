@@ -190,6 +190,7 @@ const EVENTS = [
   { date:'2026-10',    tag:'live',  title:'開始每週固定開台', desc:'週一下午、週三晚上 21:00、週五下午、週六晚上。' },
   { date:'2026-11-08', tag:'meet',  title:'第三次台聚', desc:'VIP 台聚，VIP 或層級三訂閱可以報名。' },
   { date:'2026-11-28', tag:'event', title:'第一次線下工商當關主' },
+  { date:'2027-01-23', tag:'event', title:'第二次參加電玩展' },
 ];
 const AUTO_ANNIVERSARY = true;   // 自動加上開台週年
 const ANNIV_LINKS = {            // 週年的影片連結：第幾週年: [{label, url}]
@@ -219,9 +220,9 @@ if (AUTO_ANNIVERSARY){
   const fy = new Date(first).getUTCFullYear();
   for (let k=1; ; k++){
     const t = Date.UTC(fy+k, new Date(first).getUTCMonth(), new Date(first).getUTCDate());
+    if (t > today) break;   // 只放已經到的週年
     const cn = ['','一','兩','三','四','五','六','七','八','九','十'][k] || k;
     list.push({ date:'', t, tag:'mile', title:`開台${cn}週年`, anniv:true, links:ANNIV_LINKS[k], sub:ANNIV_TITLES[k] });
-    if (t > today) break;   // 只加到下一個即將到來的週年
   }
 }
 list.sort((a,b)=>a.t-b.t);
