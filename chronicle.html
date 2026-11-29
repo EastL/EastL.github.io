@@ -88,6 +88,7 @@ h1{font-family:var(--display);font-size:clamp(2.4rem,10vw,3.4rem);line-height:1.
 .day{margin-left:auto;font-size:11px;font-weight:700;color:var(--sub);background:#f6efe7;border-radius:8px;padding:2px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ev h3{font-size:16px;font-weight:900;line-height:1.45;text-wrap:balance}
 .ev p{font-size:13.5px;color:#6e5a46;line-height:1.75;margin-top:4px}
+.ev p.film{font-size:14px;font-weight:900;color:var(--brown);letter-spacing:.02em;margin-top:2px}
 .ev figure{margin-top:10px;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);background:#f3ece4}
 .ev figure img{display:block;width:100%;max-height:360px;object-fit:cover}
 .ev figcaption{font-size:11.5px;color:var(--sub);padding:6px 10px}
@@ -193,7 +194,12 @@ const EVENTS = [
 const AUTO_ANNIVERSARY = true;   // 自動加上開台週年
 const ANNIV_LINKS = {            // 週年的影片連結：第幾週年: [{label, url}]
   1: [{ label:'一週年影片', url:'https://www.youtube.com/watch?v=OIu9JBOHkII' }],
-  2: [{ label:'二週年預告', url:'https://www.youtube.com/watch?v=d8jr129UrK4' }],
+  2: [{ label:'二週年影片', url:'https://www.youtube.com/watch?v=7uqUEGfCzfE' },
+      { label:'二週年預告', url:'https://www.youtube.com/watch?v=d8jr129UrK4' }],
+};
+const ANNIV_TITLES = {           // 週年影片標題
+  1: 'Your Name, Still on the Road',
+  2: '《循影逆志》',
 };
 /* ══════════════════════════════════════════════════════ */
 
@@ -214,7 +220,7 @@ if (AUTO_ANNIVERSARY){
   for (let k=1; ; k++){
     const t = Date.UTC(fy+k, new Date(first).getUTCMonth(), new Date(first).getUTCDate());
     const cn = ['','一','兩','三','四','五','六','七','八','九','十'][k] || k;
-    list.push({ date:'', t, tag:'mile', title:`開台${cn}週年`, anniv:true, links:ANNIV_LINKS[k] });
+    list.push({ date:'', t, tag:'mile', title:`開台${cn}週年`, anniv:true, links:ANNIV_LINKS[k], sub:ANNIV_TITLES[k] });
     if (t > today) break;   // 只加到下一個即將到來的週年
   }
 }
@@ -268,6 +274,7 @@ function renderTimeline(){
         <span class="pill">${TAGS[e.tag]||''}</span>${soon}${dayTxt?`<span class="day">${dayTxt}</span>`:''}</div>
       ${e.num?`<div class="big"><span class="num">${esc(e.num)}</span><span class="unit">${esc(e.unit||'')}</span></div>`:''}
       <h3>${esc(e.title)}</h3>
+      ${e.sub?`<p class="film">🎬 ${esc(e.sub)}</p>`:''}
       ${e.desc?`<p>${esc(e.desc)}</p>`:''}
       ${e.img?`<figure><img src="${esc(e.img)}" alt="${esc(e.cap||e.title)}" loading="lazy">${e.cap?`<figcaption>${esc(e.cap)}</figcaption>`:''}</figure>`:''}
       ${e.links&&e.links.length?`<div class="links">${e.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">▶ ${esc(l.label||'精華')}</a>`).join('')}</div>`:''}`;
