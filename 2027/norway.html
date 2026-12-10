@@ -67,11 +67,11 @@ h1{font-size:clamp(32px,5vw,46px)}header p{font-size:17px}header nav{display:fle
 <style>.bk table{width:100%;border-collapse:collapse;margin-top:10px}.bk th,.bk td{border-bottom:2px dotted #c3cbe6;padding:8px 6px;text-align:left;vertical-align:top}.bk th{color:#7d1915}.bk ul{padding-left:1.2em;margin-top:8px}.bk ul li{margin:8px 0}</style>
 <section class="win bk" style="margin-top:16px">
 <h3>已訂機票（已確認）</h3>
-<p>以下機票皆已付款、已確認，Gmail 內沒有取消或退款紀錄。SK4418 狀態為出票中，訂位代號尚未發出；SK252 已出票。訂位代號與票號請以訂單確認信或訂單詳情為準。</p>
+<p>以下機票皆已付款、已確認，Gmail 內沒有取消或退款紀錄。SK4418、SK252 皆已出票。訂位代號與票號請以訂單確認信或訂單詳情為準。</p>
 <table>
 <tr><th>航段</th><th>航班／時間</th><th>乘客</th><th>狀態</th></tr>
 <tr><td>台北 → 伊斯坦堡 → 奧斯陸</td><td>土耳其航空 TK025 2027/3/31 21:15 桃園機場 T2 → 2027/4/1 04:35 伊斯坦堡；TK1751 07:15 伊斯坦堡 → 10:05 奧斯陸加勒穆恩（OSL）</td><td>3 人：曹無亂雪、正義小神偷、宣</td><td>已付款</td></tr>
-<tr><td>奧斯陸 → 特羅姆瑟</td><td>北歐航空 SK4418 2027/4/1 13:40 奧斯陸 (OSL) → 15:30 特羅姆瑟 (TOS)，直飛</td><td>5 人：正義小神偷、曹無亂雪、宣、冷野真、七榆榆</td><td>已付款 TWD 15,875，出票中</td></tr>
+<tr><td>奧斯陸 → 特羅姆瑟</td><td>北歐航空 SK4418 2027/4/1 13:40 奧斯陸 (OSL) → 15:30 特羅姆瑟 (TOS)，直飛</td><td>5 人：正義小神偷、曹無亂雪、宣、冷野真、七榆榆</td><td>已付款 TWD 15,875，已出票</td></tr>
 <tr><td>特羅姆瑟 → 斯沃爾韋爾</td><td>Widerøe WF835 2027/4/3 17:15 特羅姆瑟 → 18:10 斯沃爾韋爾（SVJ）</td><td>5 人：宣、七榆榆、正義小神偷、冷野真、曹無亂雪</td><td>已付款</td></tr>
 <tr><td>斯沃爾韋爾 → 博德 → 卑爾根</td><td>Widerøe WF0825 2027/4/5 11:40 斯沃爾韋爾 → 12:10 博德；WF0605 13:05 博德 → 15:00 卑爾根（BGO）</td><td>5 人：正義小神偷、曹無亂雪、七榆榆、冷野真、宣</td><td>已付款</td></tr>
 <tr><td>卑爾根 → 奧斯陸</td><td>北歐航空 SK252（SAS Link 營運）2027/4/8 09:30 卑爾根 (BGO) → 10:20 奧斯陸 (OSL)，直飛，Embraer E195</td><td>5 人：正義小神偷、曹無亂雪、宣、冷野真、七榆榆</td><td>已付款 TWD 14,195，已出票</td></tr>
@@ -109,7 +109,7 @@ h1{font-size:clamp(32px,5vw,46px)}header p{font-size:17px}header nav{display:fle
 <li>Widerøe 收據上沒有寫付款人名字。</li>
 <li>每人應付：曹無亂雪、宣、正義小神偷各 TWD 58,890 + NOK 2,271（台北 — 奧斯陸來回 48,001＋特羅姆瑟 — 斯沃爾韋爾 4,875＋奧斯陸 — 特羅姆瑟 3,175＋卑爾根 — 奧斯陸 2,839）；冷野真、七榆榆各 TWD 10,889 + NOK 2,271（4,875＋3,175＋2,839）。</li>
 <li>冷野真和七榆榆不在台北 — 奧斯陸來回航班，她們自行訂國際航班往返。</li>
-<li>SK4418 最晚出票 2026/12/11 23:49，目前出票中；SK252 已出票。</li>
+<li>SK4418、SK252 皆已出票。</li>
 </ul>
 </section></div>
 
@@ -133,7 +133,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('no27-'+k))??d}catc
 // s: [站名, 說明, 地圖搜尋字或空, 連結?, 連結文字?]
 const D=[
 {a:'出發',t:'台灣飛往奧斯陸',sc:'air',npc:'護照帶了嗎？北方很冷，但有光。',stay:'機上',move:'土耳其航空 TK025 3/31 21:15 桃園 T2 → 4/1 04:35 伊斯坦堡，轉 TK1751 07:15 → 10:05 奧斯陸（OSL）。行李：個人物品 4kg＋手提 8kg＋託運 23kg。',s:[['桃園機場','TK025 3/31 21:15 出發，經伊斯坦堡轉機。','Taoyuan Airport'],['伊斯坦堡轉機','TK1751 07:15 → 10:05 奧斯陸（OSL）。','']]},
-{a:'特羅姆瑟',t:'抵達北極圈，第一晚極光',sc:'aurora',npc:'最暗的時段是 22:30 之後。先睡一下再出門！',stay:'特羅姆瑟市中心港口旁，如 Clarion Hotel The Edge 或 Radisson Blu Hotel Tromsø',move:'北歐航空 SK4418 4/1 13:40 奧斯陸 (OSL) → 15:30 特羅姆瑟 (TOS)，直飛，5 人同行，已付款 TWD 15,875，出票中。行李：手提 8kg＋託運 23kg。機場進市區約 10 分鐘',warn:'國際線轉挪威國內線，在奧斯陸通常要領行李過海關再托運（報到時先問清楚），轉機建議抓 2.5 小時以上。',s:[['奧斯陸機場 OSL','SK4418 13:40 → 15:30 飛特羅姆瑟（TOS）。','Oslo Airport Gardermoen'],['特羅姆瑟市區','下午抵達，飯店放行李。','Tromsø sentrum'],['普雷斯特萬湖 Prestvannet','從市中心走 15～20 分鐘，晚上看極光。','Prestvannet Tromsø'],['Telegrafbukta 海灘','另一個看極光的選擇，光害較少。','Telegrafbukta Tromsø']]},
+{a:'特羅姆瑟',t:'抵達北極圈，第一晚極光',sc:'aurora',npc:'最暗的時段是 22:30 之後。先睡一下再出門！',stay:'特羅姆瑟市中心港口旁，如 Clarion Hotel The Edge 或 Radisson Blu Hotel Tromsø',move:'北歐航空 SK4418 4/1 13:40 奧斯陸 (OSL) → 15:30 特羅姆瑟 (TOS)，直飛，5 人同行，已付款 TWD 15,875，已出票。行李：手提 8kg＋託運 23kg。機場進市區約 10 分鐘',warn:'國際線轉挪威國內線，在奧斯陸通常要領行李過海關再托運（報到時先問清楚），轉機建議抓 2.5 小時以上。',s:[['奧斯陸機場 OSL','SK4418 13:40 → 15:30 飛特羅姆瑟（TOS）。','Oslo Airport Gardermoen'],['特羅姆瑟市區','下午抵達，飯店放行李。','Tromsø sentrum'],['普雷斯特萬湖 Prestvannet','從市中心走 15～20 分鐘，晚上看極光。','Prestvannet Tromsø'],['Telegrafbukta 海灘','另一個看極光的選擇，光害較少。','Telegrafbukta Tromsø']]},
 {a:'鯨魚島',t:'峽灣自駕、哈士奇與夜間極光',sc:'husky',npc:'汪！我們的營地就在鯨魚島上。',stay:'特羅姆瑟市中心（續住）',move:'自駕，市區到鯨魚島單程約 40 分',warn:'雪橇含接送約 4 小時 15 分，建議早上先玩雪橇，下午再開車。教堂在市區東邊，鯨魚島在西邊（地圖左側）。白沙灘若指 Sommarøy，單程約 1 小時。島名雖叫鯨魚，四月不是賞鯨季。',s:[['北極大教堂','早上參觀。','Arctic Cathedral Tromsø'],['哈士奇雪橇','Tromsø Villmarkssenter，記得確認四月場次。','Tromsø Villmarkssenter','https://www.kkday.com/zh-tw/product/603028','KKday 訂票'],['Kvaløya 鯨魚島','北極白沙灘與雪山峽灣。','Sommarøy Kvaløya'],['夜間極光','有車，可以開去雲比較少的地方。','']]},
 {a:'羅弗敦',t:'飛往羅弗敦群島',sc:'lofoten',npc:'紅色小屋叫 rorbu，以前是漁夫冬天住的。',stay:'斯沃爾韋爾 Svolvær 或亨寧斯韋爾 Henningsvær',move:'Widerøe WF835 4/3 17:15 特羅姆瑟 → 18:10 斯沃爾韋爾（SVJ），5 人同行。行李：個人物品＋手提合計不超過 8kg，託運 1 件 23kg。',warn:'已訂 WF835，17:15 出發。',s:[['特羅姆瑟機場','WF835 17:15 飛斯沃爾韋爾。','Tromsø Airport'],['飯店放行李','飛到 LKN 的話，到 Svolvær 還要約 1 小時多車程。','Svolvær'],['市區散步','下午逛港口。晚上天氣好還能看極光。','Svolvær harbour']]},
 {a:'E10 公路',t:'E10 景觀公路，一路到盡頭',sc:'reine',npc:'一直往南開，路的盡頭叫 Å。對，就一個字母。',stay:'同 Day 4',move:'包車',warn:'從 Svolvær 到 Å 單程約 2.5 小時，先和司機確認工時與停留點。若遇週日，多數超市不營業。',s:[['弗拉克斯塔 Flakstad','紅教堂。','Flakstad Church'],['哈姆訥伊 Hamnøy','明信片視角。','Hamnøy bridge viewpoint'],['雷訥 Reine','峽灣漁村。','Reine Lofoten'],['奧鎮 Å i Lofoten','公路盡頭。','Å i Lofoten']]},
