@@ -47,7 +47,7 @@ h1{font-size:clamp(32px,5vw,46px)}header p{font-size:17px}header nav{display:fle
 .side div{background:var(--ice);border-radius:8px;padding:12px 14px}.side .warn{background:#ffedbd}.side h4{margin:0;font-weight:400;font-size:17px;color:#7d1915}
 </style>
 <div class="w">
-<header class="sign"><div><h1>組隊任務：極光挪威</h1><p id="range"></p></div><nav><a href="#ticket">機票</a><a href="#watch">攻略提醒</a><a href="#bag">背包</a></nav></header>
+<header class="sign"><div><h1>組隊任務：極光挪威</h1><p id="range"></p></div><nav><a href="#ticket">機票</a><a href="#cost">花費分攤</a><a href="#watch">攻略提醒</a><a href="#bag">背包</a></nav></header>
 <div id="game"><canvas id="cv" tabindex="0" role="img" aria-label="正義小神偷帶著海鸚走過當天行程的像素場景，左右鍵移動，空白鍵跳躍"></canvas>
 <div id="tag">正義小神偷</div>
 <div id="talk" aria-live="polite"></div>
@@ -63,9 +63,50 @@ h1{font-size:clamp(32px,5vw,46px)}header p{font-size:17px}header nav{display:fle
 .t ul.tips{padding-left:1.2em;margin-top:8px}.t ul.tips li{margin:8px 0}
 </style>
 <div class="w sec" id="ticket"><h2>找機票</h2><section class="win t">
-<div><h3>出發日還沒定</h3><p>改這裡，全站日期會一起移動。</p><p style="margin:10px 0"><label for="start">從台灣出發</label><input type="date" id="start" min="2027-03-01" max="2027-04-30"></p><p id="slack"></p>
+<div><h3>已確認：2027/3/31 出發、2027/4/9 到家，共 10 天</h3><p>出發日已定。改這裡，全站日期會一起移動。</p><p style="margin:10px 0"><label for="start">從台灣出發</label><input type="date" id="start" min="2027-03-01" max="2027-04-30"></p><p id="slack"></p>
 <ul class="tips"><li>查「多個城市」票：<b>台北 → 特羅姆瑟</b>，回程<b>卑爾根 → 台北</b>，不用繞回奧斯陸。</li><li>阿姆斯特丹直飛特羅姆瑟目前只排到 3/28，這趟搭不到，去程要經奧斯陸等地再轉。</li><li>國際線和挪威國內線盡量開在同一張票，前段延誤時才有後續航班的保障。</li></ul></div>
 <div><h3>比價紀錄</h3><form id="tf"><p class="f"><label for="ta">航空公司／路線</label><input type="text" id="ta" required maxlength="80" placeholder="例：經伊斯坦堡，卑爾根回"></p><p><label for="td">出發日</label><input type="date" id="td"></p><p><label for="tp">每人票價（台幣）</label><input type="number" id="tp" min="1" required inputmode="numeric"></p><p class="f"><button class="btn">記下這個價格</button></p></form><ul id="tl"></ul></div>
+</section>
+<style>.bk table{width:100%;border-collapse:collapse;margin-top:10px}.bk th,.bk td{border-bottom:2px dotted #c3cbe6;padding:8px 6px;text-align:left;vertical-align:top}.bk th{color:#7d1915}.bk ul{padding-left:1.2em;margin-top:8px}.bk ul li{margin:8px 0}</style>
+<section class="win bk" style="margin-top:16px">
+<h3>已訂機票（已確認）</h3>
+<p>以下 3 筆訂單皆已付款、已確認，Gmail 內沒有取消或退款紀錄。</p>
+<table>
+<tr><th>航段</th><th>航班／時間</th><th>乘客</th><th>訂單</th></tr>
+<tr><td>台北 → 伊斯坦堡 → 奧斯陸</td><td>土耳其航空 TK025 2027/3/31 21:15 桃園機場 T2 → 2027/4/1 04:35 伊斯坦堡；TK1751 07:15 伊斯坦堡 → 10:05 奧斯陸加勒穆恩（OSL）</td><td>3 人：CHEN WEI YI、LI DONGYUE、WEI TING SHIUAN</td><td>Trip.com 1616336211693234</td></tr>
+<tr><td>特羅姆瑟 → 斯沃爾韋爾</td><td>Widerøe WF835 2027/4/3 17:15 特羅姆瑟 → 18:10 斯沃爾韋爾（SVJ）</td><td>5 人：WEI TING SHIUAN、LIU MEICHUN、LI DONGYUE、HSU CHINGWEN、CHEN WEIYI</td><td>Trip.com 1616336218426994</td></tr>
+<tr><td>斯沃爾韋爾 → 博德 → 卑爾根</td><td>Widerøe WF0825 2027/4/5 11:40 斯沃爾韋爾 → 12:10 博德；WF0605 13:05 博德 → 15:00 卑爾根（BGO）</td><td>5 人：LI DONGYUE、CHEN WEIYI、LIU MEICHUN、HSU CHINGWEN、WEI TINGSHIUAN</td><td>Widerøe XKTSMD</td></tr>
+<tr><td>回程：奧斯陸 → 伊斯坦堡 → 台北</td><td>土耳其航空 TK1754 2027/4/8 18:55 奧斯陸 → 23:40 伊斯坦堡；TK024 2027/4/9 01:40 伊斯坦堡 → 17:55 桃園機場 T2</td><td>3 人：CHEN WEI YI、LI DONGYUE、WEI TING SHIUAN</td><td>Trip.com 1616336211693234</td></tr>
+</table>
+<ul>
+<li><b>注意：</b>HSU CHINGWEN 和 LIU MEICHUN 不在台北 — 奧斯陸段，也不在回程。</li>
+<li><b>行李：</b>土耳其航空每人個人物品 4kg＋手提 8kg＋託運 23kg；Widerøe 國內線個人物品＋手提合計不超過 8kg，託運 1 件 23kg。</li>
+<li><b>待補（不要當成已訂）：</b>奧斯陸 → 特羅姆瑟、卑爾根 → 奧斯陸、HSU 和 LIU 的回程，以及 2027/4/5 至 4/8 的住宿與交通，Gmail 內都找不到。</li>
+</ul>
+</section></div>
+
+<style>.bk table{width:100%;border-collapse:collapse;margin-top:10px}.bk th,.bk td{border-bottom:2px dotted #c3cbe6;padding:8px 6px;text-align:left;vertical-align:top}.bk th{color:#7d1915}.bk ul{padding-left:1.2em;margin-top:8px}.bk ul li{margin:8px 0}</style>
+<div class="w sec" id="cost"><h2>花費分攤</h2><section class="win bk">
+<p><b>LI DONGYUE 先付總額：TWD 168,378 + NOK 11,355</b>（不同幣別，沒有合併，也沒有自行換算匯率。）</p>
+<table>
+<tr><th>項目</th><th>總額</th><th>人數</th><th>每人</th></tr>
+<tr><td>台北 — 奧斯陸來回</td><td>TWD 144,003</td><td>3 人</td><td>TWD 48,001</td></tr>
+<tr><td>特羅姆瑟 — 斯沃爾韋爾</td><td>TWD 24,375</td><td>5 人</td><td>TWD 4,875</td></tr>
+<tr><td>斯沃爾韋爾 — 博德 — 卑爾根</td><td>NOK 11,355</td><td>5 人</td><td>NOK 2,271</td></tr>
+</table>
+<table>
+<tr><th>應還給 LI DONGYUE</th><th>金額</th></tr>
+<tr><td>CHEN WEI YI</td><td>TWD 52,876 + NOK 2,271</td></tr>
+<tr><td>WEI TING SHIUAN</td><td>TWD 52,876 + NOK 2,271</td></tr>
+<tr><td>HSU CHINGWEN</td><td>TWD 4,875 + NOK 2,271</td></tr>
+<tr><td>LIU MEICHUN</td><td>TWD 4,875 + NOK 2,271</td></tr>
+<tr><td><b>合計應還</b></td><td><b>TWD 115,502 + NOK 9,084</b></td></tr>
+<tr><td>LI DONGYUE 自己那份</td><td>TWD 52,876 + NOK 2,271</td></tr>
+</table>
+<ul>
+<li>第一筆收據是 TWD 144,003，銀行分期通知是 TWD 144,005，差 TWD 2，以收據為準。</li>
+<li>Widerøe 收據上沒有寫付款人名字。</li>
+</ul>
 </section></div>
 
 <style>.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}.g article{padding:14px 0;border-bottom:2px dotted #c3cbe6}.g h3{font-size:20px;margin-bottom:4px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}</style>
@@ -80,22 +121,22 @@ h1{font-size:clamp(32px,5vw,46px)}header p{font-size:17px}header nav{display:fle
 
 <style>.b{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:760px){.b{grid-template-columns:minmax(0,1fr)}}.b label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:2px dotted #c3cbe6;cursor:pointer}.b input{width:24px;height:24px;accent-color:var(--red);flex:none}.b input:checked+span{text-decoration:line-through;color:var(--soft)}footer.win{margin:28px 0 48px;font-size:15px;padding:14px 20px}</style>
 <div class="w sec" id="bag"><h2>任務與背包</h2><section class="win b"><div><h3>出發前任務</h3><div id="c0"></div></div><div><h3>背包</h3><div id="c1"></div></div></section>
-<footer class="win">勾選、出發日和比價紀錄只存在這台裝置的瀏覽器。航班與開放資訊查於 2026/12/7，訂票前請再確認。天氣看 <a href="https://www.yr.no/en">yr.no</a>。</footer></div>
+<footer class="win">勾選、出發日和比價紀錄只存在這台裝置的瀏覽器。已訂機票與花費分攤依 Gmail 收據整理，更新於 2026/12/10；待補路段訂票前請再確認。天氣看 <a href="https://www.yr.no/en">yr.no</a>。</footer></div>
 
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('no27-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('no27-'+k,JSON.stringify(v))}catch{}};
 // s: [站名, 說明, 地圖搜尋字或空, 連結?, 連結文字?]
 const D=[
-{a:'出發',t:'台灣飛往奧斯陸',sc:'air',npc:'護照帶了嗎？北方很冷，但有光。',stay:'機上',move:'直飛阿姆斯特丹或伊斯坦堡，轉機飛奧斯陸',s:[['桃園機場','直飛阿姆斯特丹或伊斯坦堡，看哪邊票價好。','Taoyuan Airport'],['轉機','轉往挪威奧斯陸（OSL）。','']]},
-{a:'特羅姆瑟',t:'抵達北極圈，第一晚極光',sc:'aurora',npc:'最暗的時段是 22:30 之後。先睡一下再出門！',stay:'特羅姆瑟市中心港口旁，如 Clarion Hotel The Edge 或 Radisson Blu Hotel Tromsø',move:'奧斯陸飛特羅姆瑟約 1 小時 55 分；機場進市區約 10 分鐘',warn:'國際線轉挪威國內線，在奧斯陸通常要領行李過海關再托運（報到時先問清楚），轉機建議抓 2.5 小時以上。',s:[['奧斯陸機場 OSL','直接轉國內線飛特羅姆瑟（TOS）。','Oslo Airport Gardermoen'],['特羅姆瑟市區','下午抵達，飯店放行李。','Tromsø sentrum'],['普雷斯特萬湖 Prestvannet','從市中心走 15～20 分鐘，晚上看極光。','Prestvannet Tromsø'],['Telegrafbukta 海灘','另一個看極光的選擇，光害較少。','Telegrafbukta Tromsø']]},
+{a:'出發',t:'台灣飛往奧斯陸',sc:'air',npc:'護照帶了嗎？北方很冷，但有光。',stay:'機上',move:'土耳其航空 TK025 3/31 21:15 桃園 T2 → 4/1 04:35 伊斯坦堡，轉 TK1751 07:15 → 10:05 奧斯陸（OSL）。行李：個人物品 4kg＋手提 8kg＋託運 23kg。',s:[['桃園機場','TK025 3/31 21:15 出發，經伊斯坦堡轉機。','Taoyuan Airport'],['伊斯坦堡轉機','TK1751 07:15 → 10:05 奧斯陸（OSL）。','']]},
+{a:'特羅姆瑟',t:'抵達北極圈，第一晚極光',sc:'aurora',npc:'最暗的時段是 22:30 之後。先睡一下再出門！',stay:'特羅姆瑟市中心港口旁，如 Clarion Hotel The Edge 或 Radisson Blu Hotel Tromsø',move:'奧斯陸 → 特羅姆瑟段尚未訂票（待補）。機場進市區約 10 分鐘',warn:'國際線轉挪威國內線，在奧斯陸通常要領行李過海關再托運（報到時先問清楚），轉機建議抓 2.5 小時以上。',s:[['奧斯陸機場 OSL','直接轉國內線飛特羅姆瑟（TOS）。','Oslo Airport Gardermoen'],['特羅姆瑟市區','下午抵達，飯店放行李。','Tromsø sentrum'],['普雷斯特萬湖 Prestvannet','從市中心走 15～20 分鐘，晚上看極光。','Prestvannet Tromsø'],['Telegrafbukta 海灘','另一個看極光的選擇，光害較少。','Telegrafbukta Tromsø']]},
 {a:'鯨魚島',t:'峽灣自駕、哈士奇與夜間極光',sc:'husky',npc:'汪！我們的營地就在鯨魚島上。',stay:'特羅姆瑟市中心（續住）',move:'自駕，市區到鯨魚島單程約 40 分',warn:'雪橇含接送約 4 小時 15 分，建議早上先玩雪橇，下午再開車。教堂在市區東邊，鯨魚島在西邊（地圖左側）。白沙灘若指 Sommarøy，單程約 1 小時。島名雖叫鯨魚，四月不是賞鯨季。',s:[['北極大教堂','早上參觀。','Arctic Cathedral Tromsø'],['哈士奇雪橇','Tromsø Villmarkssenter，記得確認四月場次。','Tromsø Villmarkssenter','https://www.kkday.com/zh-tw/product/603028','KKday 訂票'],['Kvaløya 鯨魚島','北極白沙灘與雪山峽灣。','Sommarøy Kvaløya'],['夜間極光','有車，可以開去雲比較少的地方。','']]},
-{a:'羅弗敦',t:'飛往羅弗敦群島',sc:'lofoten',npc:'紅色小屋叫 rorbu，以前是漁夫冬天住的。',stay:'斯沃爾韋爾 Svolvær 或亨寧斯韋爾 Henningsvær',move:'Widerøe 飛斯沃爾韋爾（SVJ）或萊克內斯（LKN）',warn:'直飛約 55 分鐘，但到 SVJ 約每週一班，到 LKN 也不一定天天有；1 小時 55 分多半是經博德轉機。先查當天有沒有班次，再定出發日。',s:[['特羅姆瑟機場','早上還車、登機。','Tromsø Airport'],['飯店放行李','飛到 LKN 的話，到 Svolvær 還要約 1 小時多車程。','Svolvær'],['市區散步','下午逛港口。晚上天氣好還能看極光。','Svolvær harbour']]},
+{a:'羅弗敦',t:'飛往羅弗敦群島',sc:'lofoten',npc:'紅色小屋叫 rorbu，以前是漁夫冬天住的。',stay:'斯沃爾韋爾 Svolvær 或亨寧斯韋爾 Henningsvær',move:'Widerøe WF835 4/3 17:15 特羅姆瑟 → 18:10 斯沃爾韋爾（SVJ），5 人同行。行李：個人物品＋手提合計不超過 8kg，託運 1 件 23kg。',warn:'已訂 WF835，17:15 出發。',s:[['特羅姆瑟機場','WF835 17:15 飛斯沃爾韋爾。','Tromsø Airport'],['飯店放行李','飛到 LKN 的話，到 Svolvær 還要約 1 小時多車程。','Svolvær'],['市區散步','下午逛港口。晚上天氣好還能看極光。','Svolvær harbour']]},
 {a:'E10 公路',t:'E10 景觀公路，一路到盡頭',sc:'reine',npc:'一直往南開，路的盡頭叫 Å。對，就一個字母。',stay:'同 Day 4',move:'包車',warn:'從 Svolvær 到 Å 單程約 2.5 小時，先和司機確認工時與停留點。若遇週日，多數超市不營業。',s:[['弗拉克斯塔 Flakstad','紅教堂。','Flakstad Church'],['哈姆訥伊 Hamnøy','明信片視角。','Hamnøy bridge viewpoint'],['雷訥 Reine','峽灣漁村。','Reine Lofoten'],['奧鎮 Å i Lofoten','公路盡頭。','Å i Lofoten']]},
-{a:'卑爾根',t:'飛往卑爾根',sc:'bergen',npc:'卑爾根很會下雨。先看山頂鏡頭，再買纜車票！',stay:'卑爾根市區',move:'羅弗敦經博德等地轉機；機場進市區搭快線約 20 分鐘起，尖峰更久',warn:'四月沒有直飛，可能傍晚才到。烏爾瑞肯纜車 4 月起開到 23:00，仍來得及。凡托夫特木板教堂 5/15 才開放入內，四月只能看外觀。',s:[['市區寄放行李','搭機場快線進城。','Bergen sentrum'],['輕軌 1 號線 Paradis 站','Bybanen，步行可到凡托夫特木板教堂。','Fantoft Stave Church'],['布呂根 Bryggen','彩色木屋群。','Bryggen Bergen'],['烏爾瑞肯山纜車','先看能見度再買票。','Ulriken643','https://ulriken643.no/en','官網']]},
+{a:'卑爾根',t:'飛往卑爾根',sc:'bergen',npc:'卑爾根很會下雨。先看山頂鏡頭，再買纜車票！',stay:'卑爾根市區',move:'Widerøe WF0825 4/5 11:40 斯沃爾韋爾 → 12:10 博德，轉 WF0605 13:05 → 15:00 卑爾根，5 人同行。行李：個人物品＋手提合計不超過 8kg，託運 1 件 23kg。機場進市區搭快線約 20 分鐘起，尖峰更久',warn:'已訂 WF0825＋WF0605，當天 15:00 抵達卑爾根。烏爾瑞肯纜車 4 月起開到 23:00，仍來得及。凡托夫特木板教堂 5/15 才開放入內，四月只能看外觀。',s:[['市區寄放行李','搭機場快線進城。','Bergen sentrum'],['輕軌 1 號線 Paradis 站','Bybanen，步行可到凡托夫特木板教堂。','Fantoft Stave Church'],['布呂根 Bryggen','彩色木屋群。','Bryggen Bergen'],['烏爾瑞肯山纜車','先看能見度再買票。','Ulriken643','https://ulriken643.no/en','官網']]},
 {a:'弗洛姆',t:'瀑布、峽灣與高山火車',sc:'flam',npc:'嗚嗚！上山約一小時，坐好囉。',stay:'卑爾根；想輕鬆一點可改住弗洛姆',move:'自駕，卑爾根到弗洛姆單程約 2 小時 35 分',warn:'火車先訂，再倒推出發時間。到斯泰加斯坦的路全年開放，但很窄，有髮夾彎，要會倒車會車；路面結冰就改搭接駁車。隧道有區間測速，限速 80。',s:[['特文德瀑布 Tvindefossen','過 Voss 不久就在路邊，有免費停車場，拍照 15 分鐘。','Tvindefossen'],['斯塔爾海姆 Stalheim','俯瞰納柔依山谷的 U 型冰河谷。舊髮夾彎 Stalheimskleiva 永久禁行汽車，切勿硬闖。','Stalheim Hotel'],['古德旺根 Gudvangen','納柔依峽灣起點，維京村與碼頭倒影。','Gudvangen'],['弗洛姆 Flåm','穿過 11.4 公里的古德旺根隧道抵達。午餐，搭高山火車來回約 2 小時。','Flåm Station','https://www.vy.no/en','Vy 訂票'],['斯泰加斯坦觀景台','從弗洛姆開約 25 分鐘，懸空 650 公尺看艾於蘭峽灣。','Stegastein']]},
 {a:'哈當厄',t:'哈當厄峽灣的水簾洞',sc:'fall',npc:'瀑布後面有一條路，結冰時就別進去。',stay:'卑爾根（續住），隔天回家',move:'自駕，卑爾根往東約 1 小時 15 分',warn:'瀑布水量五、六月最大，四月初會比較秀氣。',s:[['斯坦達爾瀑布 Steinsdalsfossen','上午。走岩石步道到水簾後方，開放時不會淋濕。','Steinsdalsfossen'],['諾爾黑姆松 Norheimsund','離瀑布 3 分鐘車程，在峽灣邊午餐發呆。','Norheimsund'],['回卑爾根還車','14:30 出發。','Bergen']]},
-{a:'回程',t:'卑爾根飛回台灣',sc:'air',npc:'下次夏天來，太陽不下山喔。',stay:'機上',move:'卑爾根經歐洲轉機回台灣',s:[['卑爾根機場 BGO','若買開口票，從這裡直接離開挪威。','Bergen Airport Flesland']]},
+{a:'回程',t:'奧斯陸飛回台灣',sc:'air',npc:'下次夏天來，太陽不下山喔。',stay:'機上',move:'土耳其航空 TK1754 4/8 18:55 奧斯陸 → 23:40 伊斯坦堡，轉 TK024 4/9 01:40 → 17:55 桃園 T2，3 人同行（CHEN、LI、WEI）。卑爾根 → 奧斯陸段待補；HSU、LIU 回程待補。行李：個人物品 4kg＋手提 8kg＋託運 23kg。',s:[['奧斯陸機場 OSL','TK1754 4/8 18:55 飛伊斯坦堡。','Oslo Airport Gardermoen'],['伊斯坦堡轉機','TK024 4/9 01:40 → 17:55 桃園 T2。','']]},
 {a:'到家',t:'抵達台灣',sc:'air',npc:'任務完成！把照片整理一下吧。',stay:'家',move:'',s:[['桃園機場','回家。','']]}];
 const C=[['買國際線機票','查 Widerøe 羅弗敦班次','訂特羅姆瑟住宿','訂羅弗敦住宿','訂卑爾根住宿','訂哈士奇雪橇','訂 E10 包車','租車：特羅姆瑟','租車：卑爾根（確認冬胎）','訂弗洛姆高山火車','申請國際駕照','確認 ETIAS 是否上路（預計 2027 年，日期未定）','旅遊保險'],['護照與駕照正本','信用卡兩張','羽絨外套','防水外套（卑爾根必備）','發熱衣褲','毛帽、手套、圍巾','防滑雪靴','簡易冰爪','相機、腳架、備用電池','暖暖包','墨鏡','歐規轉接頭','頭燈','泡麵與零食']];
 let cur=0,start=get('start','2027-03-31'),done=get('done',{}),tix=get('tix',[]);
