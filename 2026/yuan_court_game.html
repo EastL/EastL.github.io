@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4026 時空法庭｜陪審員放置遊戲 原型</title>
+<style>
+  :root{
+    --ink:#0b1026; --panel:#141b3d; --panel2:#1b2450; --gold:#e8c15a; --gold2:#b98a2e;
+    --blue:#5aa7ff; --cyan:#6ee7e0; --pink:#ff8fb3; --text:#eef1ff; --muted:#9aa6d8;
+    --good:#7be495; --bad:#ff7b7b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:radial-gradient(1200px 700px at 50% -10%, #27336e 0%, var(--ink) 60%);
+       color:var(--text); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+       min-height:100vh; padding:14px;}
+  header{max-width:1280px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+  h1{font-size:22px;letter-spacing:2px;}
+  h1 .gold{color:var(--gold);}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px;}
+  .badge{border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:12px;background:rgba(232,193,90,.08);}
+  .wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:12px;}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr;}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #2c3870;border-radius:14px;
+        box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;}
+  .card h2{font-size:14px;letter-spacing:2px;color:var(--gold);padding:10px 14px;border-bottom:1px solid #2c3870;
+           display:flex;justify-content:space-between;align-items:center;}
+  #scene{width:100%;display:block;image-rendering:pixelated;background:#0d1433;}
+  .hud{display:flex;flex-wrap:wrap;gap:14px;padding:12px 14px;align-items:center;}
+  .who{font-weight:700;}
+  .lv{color:var(--gold);}
+  .expbar{flex:1;min-width:160px;height:14px;background:#0a0f2a;border:1px solid #33408a;border-radius:999px;overflow:hidden;position:relative;}
+  .expfill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s;}
+  .exptext{position:absolute;inset:0;text-align:center;font-size:11px;line-height:14px;color:#fff;text-shadow:0 1px 2px #000;}
+  .stat{font-size:13px;color:var(--muted);} .stat b{color:var(--text);}
+  .stab{height:10px;background:#0a0f2a;border:1px solid #33408a;border-radius:999px;overflow:hidden;width:150px;display:inline-block;vertical-align:middle;}
+  .stabfill{height:100%;background:linear-gradient(90deg,#ff7b7b,var(--gold),var(--good));transition:width .6s;}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;}
+  button{cursor:pointer;border:1px solid var(--gold2);background:linear-gradient(180deg,#2a3570,#1c2652);color:var(--text);
+         border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;transition:.15s;}
+  button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--gold);box-shadow:0 4px 14px rgba(232,193,90,.25);}
+  button:disabled{opacity:.45;cursor:not-allowed;}
+  button .cd{color:var(--cyan);font-size:12px;font-weight:400;}
+  .cmdrow{display:flex;gap:8px;padding:0 14px 14px;}
+  .cmdrow input{flex:1;background:#0a0f2a;border:1px solid #33408a;border-radius:10px;color:var(--text);
+                padding:10px 12px;font-size:14px;outline:none;}
+  .cmdrow input:focus{border-color:var(--gold);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .body{padding:12px 14px;font-size:14px;line-height:1.7;}
+  .inv{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:#0d1433;border:1px solid #33408a;border-radius:999px;padding:4px 12px;font-size:13px;}
+  .chip b{color:var(--gold);}
+  .case{background:#0d1433;border:1px dashed var(--gold2);border-radius:12px;padding:12px;margin-bottom:10px;}
+  .case .title{color:var(--gold);font-weight:700;}
+  .case .desc{color:var(--muted);font-size:13px;margin:4px 0 10px;}
+  .vote{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .tally{font-size:13px;color:var(--muted);}
+  .taskbar{height:12px;background:#0a0f2a;border:1px solid #33408a;border-radius:999px;overflow:hidden;margin-top:6px;}
+  .taskfill{height:100%;width:0%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .3s linear;}
+  #chat,#log{height:300px;overflow-y:auto;padding:10px 14px;font-size:13px;line-height:1.65;scrollbar-width:thin;}
+  #log{height:220px;}
+  .msg b{color:var(--cyan);} .msg.me b{color:var(--gold);}
+  .msg .cmd{color:var(--pink);font-weight:600;}
+  .logline{color:var(--muted);} .logline b{color:var(--text);}
+  .logline .gain{color:var(--good);} .logline .rare{color:var(--gold);font-weight:700;}
+  .time{color:#5f6ca8;font-size:11px;margin-right:6px;}
+  details{max-width:1280px;margin:12px auto 0;}
+  summary{cursor:pointer;color:var(--gold);font-weight:700;padding:12px 14px;}
+  .arch{padding:0 18px 16px;font-size:14px;line-height:1.85;color:#d6dcff;}
+  .arch code{background:#0a0f2a;border:1px solid #33408a;border-radius:6px;padding:1px 7px;color:var(--cyan);}
+  .arch li{margin-left:20px;}
+  footer{max-width:1280px;margin:10px auto 0;color:var(--muted);font-size:12px;text-align:center;}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>⚖️ <span class="gold">4026 時空法庭</span>｜陪審員放置遊戲</h1>
+    <div class="sub">法官：時空原原 ・ 觀眾是陪審員，穿越時空蒐證、投票判案、修復時間線</div>
+  </div>
+  <div class="badge">原型 PROTOTYPE ・ 單檔 HTML ・ 無後端</div>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="card">
+      <canvas id="scene" width="960" height="420"></canvas>
+      <div class="hud">
+        <div class="who">🧑‍⚖️ <span id="pname">東東</span> <span class="lv" id="plv">Lv.1 陪審員</span></div>
+        <div class="expbar"><div class="expfill" id="expfill"></div><div class="exptext" id="exptext"></div></div>
+        <div class="stat">⚖️ 正義點 <b id="points">0</b></div>
+        <div class="stat">🌀 時間線穩定度 <span class="stab"><span class="stabfill" id="stabfill" style="display:block;width:72%"></span></span> <b id="stabtext">72%</b></div>
+      </div>
+      <div class="btns">
+        <button id="b-evidence">🔍 !蒐證 <span class="cd" id="cd-evidence"></span></button>
+        <button id="b-repair">🌀 !修復時間線 <span class="cd" id="cd-repair"></span></button>
+        <button id="b-forge">🔨 !鍛造法槌</button>
+        <button id="b-dismantle">♻️ !分解</button>
+        <button id="b-sign">📜 !簽到</button>
+        <button id="b-reset" title="清除存檔">🗑️ 重置</button>
+      </div>
+      <div class="cmdrow">
+        <input id="cmd" placeholder="模擬聊天室指令：!蒐證 / !審理 有罪 / !修復時間線 / !鍛造 / !分解 / !簽到 / !狀態 / !幫助" autocomplete="off">
+        <button id="send">送出</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>⚖️ 今日案件（!審理 投票）<span id="case-no"></span></h2>
+        <div class="body" id="casebox"></div>
+      </div>
+      <div class="card">
+        <h2>🎒 證物與裝備</h2>
+        <div class="body">
+          <div class="inv" id="inv"></div>
+          <div id="taskbox" style="margin-top:10px;color:var(--muted);font-size:13px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>💬 模擬聊天室</h2>
+      <div id="chat"></div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <h2>📜 法庭紀錄</h2>
+      <div id="log"></div>
+    </div>
+  </div>
+</div>
+
+<details class="card">
+  <summary>🛠️ 正式版架構說明（點開）</summary>
+  <div class="arch">
+    <p><b>原原只需做兩件事：</b>① OBS 新增「瀏覽器來源」貼上 overlay 網址（30 秒）② 聊天室打一行 <code>/mod 機器人帳號</code>。其餘全部由東東（Editor）這邊完成。</p>
+    <ul>
+      <li><b>Twitch Bot</b>：用東東的帳號（或專用 bot 帳號）透過 Twitch IRC / EventSub 加入原原聊天室，讀 <code>!蒐證</code>、<code>!審理</code>、<code>!修復時間線</code> 等指令，不需原原授權即可讀聊天室；要發公告/刪訊息才需要 MOD。</li>
+      <li><b>遊戲伺服器</b>：Node.js 小服務保存每位觀眾的等級、證物、裝備（SQLite/Postgres），處理冷卻、隨機掉落、案件投票結算、時間線穩定度等全域狀態。</li>
+      <li><b>Overlay 網頁</b>：就是這個原型的畫面部分，改成 WebSocket 即時接收「誰在做什麼」，小人出現在直播畫面下方走動、頭上冒動作泡泡；OBS 瀏覽器來源載入，背景透明。</li>
+      <li><b>觀眾網頁</b>（可選）：像 game.xddbadge.com 那樣，觀眾用 <code>!連結 驗證碼</code> 綁定後，在網頁看自己的陪審員狀態、證物櫃、排行榜。</li>
+      <li><b>之後要接的</b>：Twitch OAuth 登入、訂閱者專屬小人造型/法槌皮膚、案件題庫（可跟直播內容連動：原原出題、陪審員投票）、排行榜與賽季獎勵、7TV 表情連動。</li>
+    </ul>
+    <p>原型階段存檔在瀏覽器 localStorage；正式版存檔在伺服器，觀眾換裝置也保留。</p>
+  </div>
+</details>
+<footer>每個宇宙，都有一個原原 ・ 4026 時空法庭陪審員招募中</footer>
+
+<script>
+"use strict";
+/* ---------- 資料 ---------- */
+const ERAS = [
+  {name:"2026 台北直播間", icon:"🎙️"}, {name:"1999 千禧年前夜", icon:"💾"},
+  {name:"3026 歌姬宇宙", icon:"🎤"}, {name:"4026 時空法庭", icon:"⚖️"},
+  {name:"1889 巴黎世博", icon:"🗼"}, {name:"5026 舞台宇宙", icon:"🎭"},
+  {name:"1350 中世紀市集", icon:"🏰"}, {name:"2088 月面殖民地", icon:"🌕"}
+];
+const EVIDENCE = [
+  {name:"褪色票根", icon:"🎟️", rare:1}, {name:"停擺的懷錶", icon:"🕰️", rare:1},
+  {name:"時空碎片", icon:"🔷", rare:2}, {name:"被告的錄音帶", icon:"📼", rare:2},
+  {name:"星塵礦", icon:"✨", rare:3}, {name:"命運之線", icon:"🧵", rare:3},
+  {name:"原原的法槌碎片", icon:"🔨", rare:5}
+];
+const CASES = [
+  {title:"案件 #4026-001：過去的自己偷吃宵夜", desc:"被告：2026 年的原原。證物顯示她半夜吃了兩份鹹酥雞，卻宣稱「那是平行宇宙的我吃的」。陪審員，請投票。"},
+  {title:"案件 #4026-002：時間線被貓踩亂", desc:"一隻貓在 3026 年踩過時間線鍵盤，導致歌姬宇宙的演唱會提前了 999 秒。貓是否構成妨礙時空秩序？"},
+  {title:"案件 #4026-003：直播遲到 999 秒", desc:"被告聲稱自己被時空裂縫耽擱。證物：一張褪色票根與停擺的懷錶。遲到是否情有可原？"},
+  {title:"案件 #4026-004：未來的自己預支薪水", desc:"4026 年的被告向 2026 年的自己借錢買法槌，至今未還。跨時空債務是否成立？"},
+  {title:"案件 #4026-005：陪審員集體摸魚", desc:"審理途中全體陪審員跑去蒐證，法庭只剩法官一人。是否全體有罪？（投有罪的話你自己也有份）"}
+];
+const NPCS = [
+  {name:"小山", color:"#7be495", hat:"#2e7d4f"}, {name:"曹無", color:"#ff8fb3", hat:"#8e3a5b"},
+  {name:"萱", color:"#ffd166", hat:"#9a7414"}, {name:"阿真", color:"#6ee7e0", hat:"#1f7a76"},
+  {name:"UU", color:"#c39bff", hat:"#5b3a8e"}, {name:"路人陪審員", color:"#9aa6d8", hat:"#3a4478"}
+];
+const TITLES = ["陪審員","資深陪審員","時空調查員","法庭書記官","首席陪審員","時空法官代理","傳說中的陪審員"];
+
+/* ---------- 狀態 ---------- */
+const SAVE_KEY = "yuan-court-game-v1";
+let S = load() || { lv:1, exp:0, points:0, ore:2, evidence:{}, gear:[], signed:"", stability:72, caseIdx:0, voted:{} };
+let task = null;           // 進行中的放置任務 {type, endsAt, total}
+let cooldowns = {};        // cmd -> timestamp
+let tally = { guilty:0, innocent:0 };
+function load(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)); }catch(e){ return null; } }
+function save(){ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }
+function expNeed(lv){ return 60 + (lv-1)*45; }
+function title(){ return TITLES[Math.min(TITLES.length-1, Math.floor((S.lv-1)/3))]; }
+
+/* ---------- 小人 ---------- */
+const canvas = document.getElementById("scene"), ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height, FLOOR = H - 64;
+function makePerson(name,color,hat,isPlayer){
+  return { name, color, hat, isPlayer:!!isPlayer, x: 80+Math.random()*(W-160), tx:0,
+           dir:1, phase:Math.random()*6.28, bubble:"", bubbleUntil:0, actUntil:0, lv: isPlayer?S.lv:1+Math.floor(Math.random()*20) };
+}
+const player = makePerson("東東","#e8c15a","#8a6420",true);
+const people = [player, ...NPCS.map(n=>makePerson(n.name,n.color,n.hat))];
+people.forEach((p,i)=>{ p.x=110+i*((W-220)/(people.length-1)); p.tx=p.x; });
+function say(p,text,ms){ p.bubble=text; p.bubbleUntil=Date.now()+(ms||2600); p.actUntil=Date.now()+(ms||2600); }
+
+/* ---------- 畫面 ---------- */
+function px(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),w,h); }
+function drawScene(t){
+  // 背景牆與星空拱窗
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#16205c"); g.addColorStop(.7,"#101740"); g.addColorStop(1,"#0b1026");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#0a1238";
+  ctx.beginPath(); ctx.arc(W/2,190,150,Math.PI,0); ctx.lineTo(W/2+150,300); ctx.lineTo(W/2-150,300); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="#e8c15a"; ctx.lineWidth=5; ctx.stroke();
+  for(let i=0;i<70;i++){ const sx=(i*137)%W, sy=(i*89)%280+10;
+    ctx.fillStyle = (Math.sin(t/700+i)>0)?"#ffe9a8":"#5aa7ff"; ctx.fillRect(sx,sy,3,3); }
+  // 時鐘
+  ctx.fillStyle="#e8c15a"; ctx.beginPath(); ctx.arc(W/2,120,34,0,6.29); ctx.fill();
+  ctx.fillStyle="#141b3d"; ctx.beginPath(); ctx.arc(W/2,120,29,0,6.29); ctx.fill();
+  const a=t/3000; ctx.strokeStyle="#e8c15a"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(W/2,120); ctx.lineTo(W/2+Math.cos(a)*20,120+Math.sin(a)*20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W/2,120); ctx.lineTo(W/2+Math.cos(-a*2)*14,120+Math.sin(-a*2)*14); ctx.stroke();
+  // 柱子
+  [60,W-110].forEach(x=>{ px(x,60,50,FLOOR-60,"#232f6e"); px(x-8,48,66,16,"#e8c15a"); px(x-8,FLOOR-16,66,16,"#b98a2e");
+    for(let i=0;i<5;i++) px(x+6+i*9,70,3,FLOOR-90,"#2c3870"); });
+  // 法官席
+  px(W/2-170,238,340,86,"#3a2a18"); px(W/2-180,226,360,16,"#e8c15a");
+  px(W/2-150,258,300,10,"#543e22"); px(W/2-40,262,80,44,"#141b3d");
+  ctx.fillStyle="#e8c15a"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center"; ctx.fillText("⚖",W/2,294);
+  // 法官原原
+  const bob = Math.sin(t/500)*2;
+  drawPerson(W/2, 196+bob, 1.5, "#ff8fb3", "#141b3d", true, t);
+  ctx.fillStyle="#fff"; ctx.font="bold 15px 'Noto Sans TC',sans-serif";
+  ctx.fillText("法官・時空原原", W/2, 168+bob);
+  // 地板
+  px(0,FLOOR,W,H-FLOOR,"#1a2250");
+  for(let x=0;x<W;x+=48) px(x,FLOOR,2,H-FLOOR,"#232f6e");
+  px(0,FLOOR,W,4,"#e8c15a");
+  // 陪審員小人
+  const now=Date.now();
+  people.forEach(p=>{
+    if(now>p.actUntil && Math.abs(p.x-p.tx)<4 && Math.random()<0.004) p.tx=70+Math.random()*(W-140);
+    const dx=p.tx-p.x;
+    if(Math.abs(dx)>3){ p.x+=Math.sign(dx)*0.9; p.dir=Math.sign(dx); }
+    const walking=Math.abs(dx)>3;
+    const y=FLOOR-34+ (walking? Math.abs(Math.sin(t/90+p.phase))*-3 : Math.sin(t/600+p.phase)*1.5);
+    drawPerson(p.x,y,1,p.color,p.hat,false,t,walking?p.dir:1);
+    ctx.font="12px 'Noto Sans TC',sans-serif"; ctx.textAlign="center";
+    ctx.fillStyle=p.isPlayer?"#e8c15a":"#dfe6ff";
+    ctx.fillText(p.name+" Lv."+(p.isPlayer?S.lv:p.lv), p.x, FLOOR+18);
+    if(p.bubble && now<p.bubbleUntil){
+      ctx.font="13px 'Noto Sans TC',sans-serif";
+      const w=ctx.measureText(p.bubble).width+18;
+      ctx.fillStyle="rgba(10,15,42,.92)";
+      ctx.beginPath(); ctx.roundRect(p.x-w/2, y-58, w, 26, 8); ctx.fill();
+      ctx.strokeStyle="#e8c15a"; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle="#fff"; ctx.fillText(p.bubble, p.x, y-40);
+    }
+  });
+  requestAnimationFrame(drawScene);
+}
+function drawPerson(x,y,s,color,hat,isJudge,t,dir){
+  dir=dir||1; const u=4*s;
+  px(x-3*u,y+6*u,2*u,3*u,"#222a55"); px(x+1*u,y+6*u,2*u,3*u,"#222a55");      // 腿
+  px(x-4*u,y,8*u,6*u,color);                                                  // 身體（法袍）
+  px(x-1*u,y,2*u,6*u,"#f5f0e0");                                              // 領巾
+  px(x-3*u,y-6*u,6*u,6*u,"#ffd9b3");                                          // 臉
+  px(x-3*u,y-7*u,6*u,2*u,hat);                                                // 帽/髮
+  if(isJudge){ px(x-4*u,y-9*u,8*u,2*u,"#e8c15a"); }                           // 法官金冠
+  px(x+(dir>0?1:-2)*u,y-4*u,u,u,"#141b3d");                                   // 眼
+  px(x-1*u,y-2*u,2*u,1,"#c96f6f");                                            // 嘴
+}
+requestAnimationFrame(drawScene);
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+function nowTime(){ const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function chat(name,text,me){
+  const el=document.createElement("div"); el.className="msg"+(me?" me":"");
+  el.innerHTML=`<span class="time">${nowTime()}</span><b>${name}</b>：${text}`;
+  $("chat").appendChild(el); $("chat").scrollTop=$("chat").scrollHeight;
+}
+function log(html){
+  const el=document.createElement("div"); el.className="logline";
+  el.innerHTML=`<span class="time">${nowTime()}</span>${html}`;
+  $("log").appendChild(el); $("log").scrollTop=$("log").scrollHeight;
+}
+function render(){
+  $("plv").textContent=`Lv.${S.lv} ${title()}`;
+  $("points").textContent=S.points;
+  const need=expNeed(S.lv);
+  $("expfill").style.width=Math.min(100,S.exp/need*100)+"%";
+  $("exptext").textContent=`經驗 ${S.exp} / ${need}`;
+  $("stabfill").style.width=S.stability+"%";
+  $("stabtext").textContent=S.stability+"%";
+  const chips=[`<span class="chip">✨ 星塵礦 <b>${S.ore}</b></span>`];
+  Object.entries(S.evidence).forEach(([n,c])=>{
+    const e=EVIDENCE.find(x=>x.name===n); chips.push(`<span class="chip">${e?e.icon:"📦"} ${n} <b>×${c}</b></span>`);
+  });
+  S.gear.forEach(g=>chips.push(`<span class="chip">🔨 ${g}</span>`));
+  if(chips.length===1) chips.push(`<span class="chip">證物櫃是空的，去 !蒐證 吧</span>`);
+  $("inv").innerHTML=chips.join("");
+  renderCase(); save();
+}
+function renderCase(){
+  const c=CASES[S.caseIdx%CASES.length];
+  const voted=S.voted[S.caseIdx];
+  $("case-no").textContent=voted?"已投票":"投票中";
+  $("casebox").innerHTML=`
+    <div class="case"><div class="title">${c.title}</div><div class="desc">${c.desc}</div>
+    <div class="vote">
+      <button id="v-guilty" ${voted?"disabled":""}>🔨 有罪</button>
+      <button id="v-innocent" ${voted?"disabled":""}>🕊️ 無罪</button>
+      <span class="tally">目前票數：有罪 ${tally.guilty} ・ 無罪 ${tally.innocent}${voted?" ・ 你投了"+(voted==="guilty"?"有罪":"無罪"):""}</span>
+    </div></div>
+    <div style="color:var(--muted);font-size:13px;">在聊天室打 <b style="color:var(--pink)">!審理 有罪</b> 或 <b style="color:var(--pink)">!審理 無罪</b> 也可以投票，結案後領正義點。</div>`;
+  const g=$("v-guilty"), i=$("v-innocent");
+  if(g) g.onclick=()=>doVote("guilty");
+  if(i) i.onclick=()=>doVote("innocent");
+}
+function gainExp(n,why){
+  S.exp+=n;
+  while(S.exp>=expNeed(S.lv)){ S.exp-=expNeed(S.lv); S.lv++;
+    log(`🎉 <b>東東</b> 升到 <span class="rare">Lv.${S.lv} ${title()}</span>！法官原原敲下法槌。`);
+    say(player,"升級啦！⚖️",3200);
+  }
+  if(why) log(`<b>東東</b> ${why} <span class="gain">+${n} 經驗</span>`);
+}
+
+/* ---------- 玩法 ---------- */
+function cdLeft(cmd){ return Math.max(0, Math.ceil(((cooldowns[cmd]||0)-Date.now())/1000)); }
+function setCd(cmd,sec){ cooldowns[cmd]=Date.now()+sec*1000; }
+function startTask(type,seconds,label,onDone){
+  if(task){ log(`⏳ 正在${task.label}，先等它完成。`); return false; }
+  task={type,label,endsAt:Date.now()+seconds*1000,total:seconds*1000,onDone};
+  $("taskbox").innerHTML=`${label}中…<div class="taskbar"><div class="taskfill" id="taskfill"></div></div>`;
+  return true;
+}
+setInterval(()=>{
+  if(task){
+    const left=task.endsAt-Date.now();
+    const f=$("taskfill"); if(f) f.style.width=(100-left/task.total*100)+"%";
+    if(left<=0){ const t=task; task=null; $("taskbox").innerHTML=""; t.onDone(); render(); }
+  }
+  [["evidence","cd-evidence"],["repair","cd-repair"]].forEach(([c,id])=>{
+    const s=cdLeft(c); $(id).textContent=s>0?`(${s}s)`:"";
+    $("b-"+c).disabled=s>0||!!task;
+  });
+},250);
+
+function doEvidence(){
+  if(cdLeft("evidence")>0||task) return;
+  const era=ERAS[Math.floor(Math.random()*ERAS.length)];
+  say(player,`去${era.name}蒐證！${era.icon}`,3000);
+  if(!startTask("evidence",6,`穿越到 ${era.name} 蒐證`,()=>{
+    setCd("evidence",8);
+    const roll=Math.random();
+    const pool=EVIDENCE.filter(e=>roll<0.45?e.rare===1:roll<0.8?e.rare<=2:roll<0.95?e.rare<=3:true);
+    const ev=pool[Math.floor(Math.random()*pool.length)];
+    S.evidence[ev.name]=(S.evidence[ev.name]||0)+1;
+    if(ev.rare>=3) S.ore+=ev.rare-1;
+    gainExp(14+ev.rare*6, `在 ${era.name} 找到 ${ev.icon} <span class="${ev.rare>=3?"rare":""}">${ev.name}</span>${ev.rare>=3?` 與星塵礦 ×${ev.rare-1}`:""}`);
+    say(player,`找到${ev.name}！${ev.icon}`);
+  })) return;
+  render();
+}
+function doRepair(){
+  if(cdLeft("repair")>0||task) return;
+  say(player,"修復時間線中…🌀",3500);
+  if(!startTask("repair",10,"修復時間線裂縫",()=>{
+    setCd("repair",15);
+    const up=3+Math.floor(Math.random()*6);
+    S.stability=Math.min(100,S.stability+up);
+    S.points+=5;
+    gainExp(26, `修復了一道時間線裂縫，穩定度 +${up}%、正義點 +5`);
+    say(player,"時間線穩住了！🌀");
+  })) return;
+  render();
+}
+function doForge(){
+  if(S.ore<3){ log(`🔨 星塵礦不足（需要 3，目前 ${S.ore}）。去不同時空 !蒐證 有機會挖到。`); say(player,"礦不夠…"); return; }
+  S.ore-=3;
+  const names=["初心法槌","星塵法槌","時空法槌","命運法槌","原原同款法槌"];
+  const g=names[Math.min(names.length-1,Math.floor(Math.random()*names.length))];
+  S.gear.push(g);
+  gainExp(20,`鍛造出 🔨 <span class="rare">${g}</span>`);
+  say(player,`鍛造出${g}！🔨`); render();
+}
+function doDismantle(){
+  if(!S.gear.length){ log("♻️ 沒有裝備可以分解，先 !鍛造 一把法槌吧。"); return; }
+  const g=S.gear.pop(); const back=1+Math.floor(Math.random()*3);
+  S.ore+=back;
+  gainExp(8,`分解了 ${g}，拿回星塵礦 ×${back}`);
+  say(player,"分解完成 ♻️"); render();
+}
+function doSign(){
+  const today=new Date().toDateString();
+  if(S.signed===today){ log("📜 今天已經簽到過了，法官原原記得你。"); say(player,"已簽到 📜"); return; }
+  S.signed=today; S.points+=10;
+  gainExp(15,"完成今日簽到，正義點 +10");
+  say(player,"簽到！📜"); render();
+}
+function doVote(side){
+  if(S.voted[S.caseIdx]){ log("⚖️ 這件案子你已經投過票了。"); return; }
+  S.voted[S.caseIdx]=side; tally[side]++;
+  say(player, side==="guilty"?"有罪！🔨":"無罪！🕊️");
+  log(`<b>東東</b> 對 ${CASES[S.caseIdx%CASES.length].title.split("：")[0]} 投下「${side==="guilty"?"有罪":"無罪"}」`);
+  setTimeout(()=>{
+    const win=tally.guilty>=tally.innocent?"guilty":"innocent";
+    const right=win===side;
+    S.points+= right?15:5;
+    gainExp(right?30:12, `案件結案：判決「${win==="guilty"?"有罪":"無罪"}」，你${right?"站在正義這邊":"跟判決不同邊"}，正義點 +${right?15:5}`);
+    S.caseIdx++; tally={guilty:0,innocent:0};
+    NPCS.forEach(()=>{ tally[Math.random()<0.5?"guilty":"innocent"]++; });
+    render();
+  },3500);
+  render();
+}
+
+/* ---------- 指令 ---------- */
+function runCommand(raw,me=true){
+  const text=raw.trim(); if(!text) return;
+  chat(me?"東東":"陪審員", text.replace(/(!\S+)/,'<span class="cmd">$1</span>'), me);
+  if(!me) return;
+  const [cmd,arg]=text.split(/\s+/);
+  switch(cmd){
+    case "!蒐證": doEvidence(); break;
+    case "!修復時間線": case "!修復": doRepair(); break;
+    case "!鍛造": case "!鍛造法槌": doForge(); break;
+    case "!分解": doDismantle(); break;
+    case "!簽到": doSign(); break;
+    case "!審理": doVote(arg==="無罪"?"innocent":"guilty"); break;
+    case "!狀態": log(`🧑‍⚖️ <b>東東</b> Lv.${S.lv} ${title()}，正義點 ${S.points}，星塵礦 ${S.ore}，裝備 ${S.gear.length} 件。`); break;
+    case "!幫助": log("📖 指令：!蒐證（穿越時空找證物）/ !審理 有罪|無罪 / !修復時間線 / !鍛造 / !分解 / !簽到 / !狀態"); break;
+    default: if(cmd.startsWith("!")) log(`❓ 不認識的指令 ${cmd}，打 !幫助 看清單。`);
+  }
+}
+$("send").onclick=()=>{ runCommand($("cmd").value); $("cmd").value=""; };
+$("cmd").addEventListener("keydown",e=>{ if(e.key==="Enter") $("send").onclick(); });
+$("b-evidence").onclick=()=>runCommand("!蒐證");
+$("b-repair").onclick=()=>runCommand("!修復時間線");
+$("b-forge").onclick=()=>runCommand("!鍛造");
+$("b-dismantle").onclick=()=>runCommand("!分解");
+$("b-sign").onclick=()=>runCommand("!簽到");
+$("b-reset").onclick=()=>{ if(confirm("確定清除陪審員存檔？")){ localStorage.removeItem(SAVE_KEY); location.reload(); } };
+
+/* ---------- 示範觀眾 ---------- */
+const NPC_LINES=[
+  ["!蒐證","去蒐證啦 🔍"],["!審理 有罪","有罪！🔨"],["!審理 無罪","無罪啦 🕊️"],
+  ["!修復時間線","修時間線 🌀"],["!簽到","簽到 📜"],["原原法官好帥","法官大人！"],
+  ["999 秒還沒到嗎","等開庭 ⏳"],["這票根我也有","🎟️"],["!鍛造","敲法槌 🔨"]
+];
+function npcAct(){
+  const p=people[1+Math.floor(Math.random()*(people.length-1))];
+  const [line,bubble]=NPC_LINES[Math.floor(Math.random()*NPC_LINES.length)];
+  chat(p.name, line.replace(/(!\S+)/,'<span class="cmd">$1</span>'));
+  say(p,bubble);
+  if(line.startsWith("!審理")) tally[line.includes("無罪")?"innocent":"guilty"]++, renderCase();
+  if(Math.random()<0.5){
+    const era=ERAS[Math.floor(Math.random()*ERAS.length)];
+    const ev=EVIDENCE[Math.floor(Math.random()*EVIDENCE.length)];
+    log(`<b>${p.name}</b> 在 ${era.name} 找到 ${ev.icon} ${ev.name} <span class="gain">+經驗</span>`);
+  }
+  if(Math.random()<0.25){ S.stability=Math.max(5,S.stability-1); render(); }
+  setTimeout(npcAct, 3500+Math.random()*4500);
+}
+
+/* ---------- 開場 ---------- */
+NPCS.forEach(()=>{ tally[Math.random()<0.5?"guilty":"innocent"]++; });
+render();
+chat("時空原原","陪審員們，4026 時空法庭開庭 ⚖️ 打 !簽到 報到，!蒐證 出發！");
+log("⚖️ <b>4026 時空法庭</b> 開庭。陪審員東東入席，法官時空原原主持。");
+log("📖 打 <b>!幫助</b> 看指令，或直接按上面的按鈕。");
+setTimeout(npcAct,1800);
+</script>
+</body>
+</html>
